@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steel Rings - Joyería de Acero Inoxidable</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        /* Navegación */
+        nav {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+        
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 5px;
+            color: #2c3e50;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #bdc3c7 0%, #2c3e50 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .page-section {
+            display: none;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        
+        /* Grid de Productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .product-content {
+            padding: 1.5rem;
+        }
+        
+        .product-content h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .price {
+            color: #e74c3c;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        
+        /* Botones */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(52, 73, 94, 0.4);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+        
+        /* Video Section */
+        .video-section {
+            margin: 3rem 0;
+            text-align: center;
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .video-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .video-container iframe {
+            width: 100%;
+            height: 450px;
+        }
+        
+        /* Galería de Imágenes */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: 300px;
+            background: white;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Características */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .feature-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-box h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        /* Categorías */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .category-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 3px solid #ecf0f1;
+            transition: all 0.3s;
+        }
+        
+        .category-card:hover {
+            border-color: #34495e;
+            transform: translateY(-5px);
+        }
+        
+        .category-card h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Mapa */
+        .map-section {
+            margin: 3rem 0;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            height: 450px;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Información de Contacto */
+        .contact-info {
+            background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contact-info h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .contact-item {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+            color: #34495e;
+        }
+        
+        /* Info Box */
+        .info-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #34495e;
+        }
+        
+        .info-box h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #34495e;
+                flex-direction: column;
+                padding: 1rem;
+                gap: 0;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .nav-menu a {
+                padding: 1rem;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .video-container iframe {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">💍 Steel Rings</div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" onclick="showPage('inicio')">Inicio</a></li>
+                <li><a href="#" onclick="showPage('productos')">Productos</a></li>
+                <li><a href="#" onclick="showPage('galeria')">Galería</a></li>
+                <li><a href="#" onclick="showPage('contacto')">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>✨ Anillos de Acero Inoxidable ✨</h1>
+        <p>Elegancia y durabilidad que perdura para siempre</p>
+        <button class="btn" onclick="showPage('productos')">Ver Colección</button>
+        <button class="btn btn-primary" onclick="showPage('contacto')">Comprar Ahora</button>
+    </section>
+
+    <!-- Contenido Principal -->
+    <div class="container">
+        <!-- PÁGINA INICIO -->
+        <section id="inicio" class="page-section active">
+            <h2 style="color: #2c3e50; text-align: center; font-size: 2.5rem; margin-bottom: 2rem;">Bienvenido a Steel Rings</h2>
+            
+            <div class="info-box">
+                <h3>🌟 ¿Por qué elegir Acero Inoxidable?</h3>
+                <p>El acero inoxidable es la mejor opción para joyería moderna: no se oxida, no causa alergias, es extremadamente duradero y mantiene su brillo por años sin necesidad de mantenimiento especial. Perfecto para uso diario.</p>
+            </div>
+
+            <div class="features">
+                <div class="feature-box">
+                    <div class="feature-icon">💎</div>
+                    <h3>Alta Calidad</h3>
+                    <p>Acero inoxidable quirúrgico 316L, el mismo utilizado en implantes médicos</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Hipoalergénico</h3>
+                    <p>Libre de níquel y metales que causan alergias, seguro para piel sensible</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Resistente</h3>
+                    <p>No se raya fácilmente, no se decolora y resiste el agua y el sudor</p>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon">💰</div>
+                    <h3>Precio Justo</h3>
+                    <p>Calidad premium a precios accesibles, inversión inteligente</p>
+                </div>
+            </div>
+
+            <div class="video-section">
+                <h2 style="color: #2c3e50; margin-bottom: 1rem;">¿Cómo se Fabrican Nuestros Anillos?</h2>
+                <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #555;">Descubre el proceso artesanal detrás de cada pieza</p>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/6R3e-BiQSEE" title="Fabricación de anillos de acero inoxidable" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500" alt="Anillo clásico">
+                    <div class="product-content">
+                        <h3>Anillo Clásico Pulido</h3>
+                        <p>Diseño minimalista y elegante, perfecto para cualquier ocasión</p>
+                        <div class="price">$25.00</div>
+                        <button class="btn btn-primary">Comprar</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500" alt="Anillo grabado">
+                    <div class="product-content">
+                        <h3>Anillo con Grabado</h3>
+                        <p>Patrones únicos grabados con láser de alta precisión</p>
+                        <div class="price">$35.00</div>
+                        <button class="btn btn-primary">Comprar</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500" alt="Anillo dos tonos">
+                    <div class="product-content">
+                        <h3>Anillo Dos Tonos</h3>
+                        <p>Combinación de acero pulido y acabado mate</p>
+                        <div class="price">$40.00</div>
+                        <button class="btn btn-primary">Comprar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA PRODUCTOS -->
+        <section id="productos" class="page-section">
+            <h2 style="color: #2c3e50; text-align: center; font-size: 2.5rem; margin-bottom: 2rem;">Nuestra Colección</h2>
+            
+            <div class="categories">
+                <div class="category-card">
+                    <h3>👔 Para Hombres</h3>
+                    <p>Diseños masculinos, robustos y elegantes</p>
+                    <div class="price">Desde $25</div>
+                    <button class="btn">Ver Colección</button>
+                </div>
+
+                <div class="category-card">
+                    <h3>👗 Para Mujeres</h3>
+                    <p>Anillos delicados y sofisticados</p>
+                    <div class="price">Desde $20</div>
+                    <button class="btn">Ver Colección</button>
+                </div>
+
+                <div class="category-card">
+                    <h3>💑 Parejas</h3>
+                    <p>Sets coordinados para enamorados</p>
+                    <div class="price">Desde $45</div>
+                    <button class="btn">Ver Colección</button>
+                </div>
+            </div>
+
+            <h3 style="color: #2c3e50; margin: 3rem 0 1.5rem; text-align: center;">Productos Destacados</h3>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=500" alt="Anillo banda ancha">
+                    <div class="product-content">
+                        <h3>Banda Ancha Premium</h3>
+                        <p>Acabado espejo, 8mm de ancho, diseño moderno</p>
+                        <div class="price">$45.00</div>
+                        <ul style="text-align: left; margin: 1rem 0;">
+                            <li>✓ Acero 316L</li>
+                            <li>✓ Resistente al agua</li>
+                            <li>✓ Garantía de por vida</li>
+                        </ul>
+                        <button class="btn btn-primary">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500" alt="Anillo con piedra">
+                    <div class="product-content">
+                        <h3>Anillo con Circonita</h3>
+                        <p>Piedra de circonita cúbica engastada</p>
+                        <div class="price">$55.00</div>
+                        <ul style="text-align: left; margin: 1rem 0;">
+                            <li>✓ Piedra brillante</li>
+                            <li>✓ Hipoalergénico</li>
+                            <li>✓ Varios tamaños</li>
+                        </ul>
+                        <button class="btn btn-primary">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=500" alt="Anillo texturizado">
+                    <div class="product-content">
+                        <h3>Anillo Texturizado</h3>
+                        <p>Diseño único con textura mate y pulida</p>
+                        <div class="price">$38.00</div>
+                        <ul style="text-align: left; margin: 1rem 0;">
+                            <li>✓ Diseño exclusivo</li>
+                            <li>✓ Acabado mate</li>
+                            <li>✓ Muy cómodo</li>
+                        </ul>
+                        <button class="btn btn-primary">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500" alt="Anillo celta">
+                    <div class="product-content">
+                        <h3>Diseño Celta Grabado</h3>
+                        <p>Patrón celta tradicional grabado a láser</p>
+                        <div class="price">$42.00</div>
+                        <ul style="text-align: left; margin: 1rem 0;">
+                            <li>✓ Grabado láser</li>
+                            <li>✓ Diseño tradicional</li>
+                            <li>✓ Alta durabilidad</li>
+                        </ul>
+                        <button class="btn btn-primary">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500" alt="Anillo negro">
+                    <div class="product-content">
+                        <h3>Anillo Negro Mate</h3>
+                        <p>Acabado negro ionizado, ultra moderno</p>
+                        <div class="price">$48.00</div>
+                        <ul style="text-align: left; margin: 1rem 0;">
+                            <li>✓ Acabado negro</li>
+                            <li>✓ Anti-rayones</li>
+                            <li>✓ Estilo urbano</li>
+                        </ul>
+                        <button class="btn btn-primary">Agregar al Carrito</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500" alt="Anillo delgado">
+                    <div class="product-content">
+                        <h3>Banda Delgada Elegante</h3>
+                        <p>Perfecto para apilar o usar solo, 2mm</p>
+                        <div class="price">$20.00</div>
+                        <ul style="text-align: left; margin: 1rem 0;">
+                            <li>✓ Súper ligero</li>
+                            <li>✓ Para apilar</li>
+                            <li>✓ Unisex</li>
+                        </ul>
+                        <button class="btn btn-primary">Agregar al Carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 3rem;">
+                <h3>📦 Información de Compra</h3>
+                <p><strong>Envío Gratis</strong> en compras mayores a $50</p>
+                <p><strong>Garantía de por vida</strong> contra defectos de fabricación</p>
+                <p><strong>Devoluciones</strong> aceptadas dentro de los 30 días</p>
+                <p><strong>Tallas disponibles:</strong> 5 al 13 (USA)</p>
+            </div>
+        </section>
+
+        <!-- PÁGINA GALERÍA -->
+        <section id="galeria" class="page-section">
+            <h2 style="color: #2c3e50; text-align: center; font-size: 2.5rem; margin-bottom: 2rem;">Galería de Diseños</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 3rem;">Explora nuestra colección completa de anillos de acero inoxidable</p>
+            
+            <div class="image-gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400" alt="Anillo pulido">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400" alt="Anillo con diseño">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400" alt="Anillo moderno">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=400" alt="Banda ancha">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400" alt="Anillo con piedra">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=400" alt="Anillo texturizado">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400" alt="Set de anillos">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=400" alt="Anillo elegante">
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 3rem;">
+                <h3>🎨 Personalización Disponible</h3>
+                <p>Ofrecemos servicios de grabado personalizado en todos nuestros anillos:</p>
+                <ul style="margin: 1rem 0; margin-left: 2rem;">
+                    <li>Nombres y fechas especiales</li>
+                    <li>Mensajes cortos (hasta 20 caracteres)</li>
+                    <li>Símbolos y diseños personalizados</li>
+                    <li>Grabado láser de alta precisión</li>
+                </ul>
+                <p><strong>Costo adicional:</strong> $10 por grabado</p>
+                <button class="btn btn-primary">Solicitar Grabado</button>
+            </div>
+
+            <div style="text-align: center; margin: 3rem 0;">
+                <h3 style="color: #2c3e50; margin-bottom: 1rem;">¿Te gustaría ver más?</h3>
+                <button class="btn" onclick="showPage('productos')">Ver Todos los Productos</button>
+                <button class="btn btn-primary" onclick="showPage('contacto')">Hacer un Pedido</button>
+            </div>
+        </section>
+
+        <!-- PÁGINA CONTACTO -->
+        <section id="contacto" class="page-section">
+            <h2 style="color: #2c3e50; text-align: center; font-size: 2.5rem; margin-bottom: 2rem;">Contáctanos</h2>
+            
+            <div class="contact-info">
+                <h3>📍 Información de Contacto</h3>
+                <div class="contact-item">
+                    <strong>📞 Teléfono:</strong> +503 2222-3333
+                </div>
+                <div class="contact-item">
+                    <strong>📱 WhatsApp:</strong> +503 7777-9999
+                </div>
+                <div class="contact-item">
+                    <strong>📧 Email:</strong> ventas@steelrings.com
+                </div>
+                <div class="contact-item">
+                    <strong>⏰ Horario de Atención:</strong> Lunes a Viernes: 9:00 AM - 6:00 PM | Sábado: 10:00 AM - 4:00 PM
+                </div>
+                <div class="contact-item">
+                    <strong>📍 Dirección:</strong> San Salvador, El Salvador
+                </div>
+            </div>
+
+            <div class="features" style="margin: 3rem 0;">
+                <div class="feature-box">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Envíos</h3>
+                    <p>Envíos a todo El Salvador en 24-48 horas. Gratis en compras sobre $50</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">💳</div>
+                    <h3>Pagos Seguros</h3>
+                    <p>Aceptamos tarjetas, transferencias y pagos en efectivo contra entrega</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">🎁</div>
+                    <h3>Envoltorio de Regalo</h3>
+                    <p>Empaque especial gratuito para regalos. Solo indícalo al ordenar</p>
+                </div>
+            </div>
+
+            <div class="map-section">
+                <h3 style="color: #2c3e50; margin-bottom: 1rem; text-align: center;">📍 Visítanos en Nuestra Tienda</h3>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62349.47326508314!2d-89.22356873124998!3d13.698889!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f633054428c7c89%3A0xb53b7d39c9e0c3b!2sSan%20Salvador%2C%20El%20Salvador!5e0!3m2!1ses!2ssv!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 3rem 0;">
+                <h3 style="color: #2c3e50; margin-bottom: 1rem;">¿Listo para tu Pedido?</h3>
+                <p style="margin-bottom: 2rem; font-size: 1.1rem;">Contáctanos por tu medio preferido</p>
+                <button class="btn btn-primary" onclick="alert('WhatsApp: +503 7777-9999')">WhatsApp</button>
+                <button class="btn" onclick="alert('Llamar: +503 2222-3333')">Llamar Ahora</button>
+                <button class="btn" onclick="alert('Email: ventas@steelrings.com')">Enviar Email</button>
+            </div>
+
+            <div class="info-box">
+                <h3>❓ Preguntas Frecuentes</h3>
+                <p><strong>¿Cómo sé mi talla?</strong> Te enviamos una guía de tallas por WhatsApp o puedes visitarnos para medirte gratis.</p>
+                <p><strong>¿Los anillos causan alergia?</strong> No, el acero inoxidable 316L es hipoalergénico y seguro para pieles sensibles.</p>
+                <p><strong>¿Cuánto tiempo dura el envío?</strong> De 24 a 48 horas en todo El Salvador.</p>
+                <p><strong>¿Puedo devolver mi compra?</strong> Sí, aceptamos devoluciones dentro de los 30 días.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Steel Rings. Todos los derechos reservados.</p>
+        <p>Joyería de Acero Inoxidable de Alta Calidad 💍</p>
+        <div style="margin-top: 1rem;">
+            <button class="btn" onclick="alert('Facebook: @SteelRingsElSalvador')">Facebook</button>
+            <button class="btn" onclick="alert('Instagram: @steelrings_sv')">Instagram</button>
+            <button class="btn" onclick="alert('TikTok: @steelrings_sv')">TikTok</button>
+        </div>
+    </footer>
+
+    <script>
+        // Navegación entre páginas
+        function showPage(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            // Cerrar menú en móvil
+            if (window.innerWidth <= 768) {
+                document.getElementById('navMenu').classList.remove('active');
+            }
+            
+            // Scroll al inicio
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Toggle menú móvil
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Cerrar menú al hacer clic fuera
+        document.addEventListener('click', function(event) {
+            const nav = document.querySelector('.nav-container');
+            const menu = document.getElementById('navMenu');
+            
+            if (!nav.contains(event.target)) {
+                menu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
